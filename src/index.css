@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ─── Design tokens ─────────────────────────────────────────────── */
+:root {
+  --ir-bg:          #F4F8FC;
+  --ir-surface:     #FFFFFF;
+  --ir-surface-2:   #F8FAFD;
+  --ir-line:        #E5ECF3;
+  --ir-line-2:      #EEF2F8;
+  --ir-ink:         #0A1426;
+  --ir-ink-2:       #4A5B7A;
+  --ir-ink-3:       #8898B0;
+  --ir-primary:     oklch(0.56 0.16 250);
+  --ir-primary-2:   oklch(0.65 0.17 250);
+  --ir-primary-soft:#E6EFFE;
+  --ir-mint:        oklch(0.70 0.11 170);
+  --ir-amber:       oklch(0.78 0.13 75);
+  --ir-rose:        oklch(0.68 0.16 25);
+  --ir-shadow:      0 1px 2px rgba(10,20,38,0.04), 0 6px 18px -8px rgba(10,20,38,0.10);
+  --ir-shadow-lg:   0 1px 2px rgba(10,20,38,0.05), 0 14px 40px -16px rgba(10,20,38,0.22);
+  --ir-r-sm: 8px;
+  --ir-r:    12px;
+  --ir-r-lg: 18px;
+  --ir-r-xl: 28px;
+  --ir-font: 'Manrope', -apple-system, system-ui, sans-serif;
+  --ir-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme="dark"] {
+  --ir-bg:          #060B17;
+  --ir-surface:     #0E1626;
+  --ir-surface-2:   #131D31;
+  --ir-line:        rgba(255,255,255,0.07);
+  --ir-line-2:      rgba(255,255,255,0.04);
+  --ir-ink:         #ECF1FA;
+  --ir-ink-2:       #94A3BD;
+  --ir-ink-3:       #5C6E8C;
+  --ir-primary:     oklch(0.7 0.17 250);
+  --ir-primary-2:   oklch(0.78 0.17 250);
+  --ir-primary-soft:rgba(60,120,255,0.16);
+  --ir-shadow:      0 1px 2px rgba(0,0,0,0.5), 0 8px 28px -10px rgba(0,0,0,0.6);
+  --ir-shadow-lg:   0 1px 2px rgba(0,0,0,0.5), 0 18px 50px -12px rgba(0,0,0,0.7);
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: var(--ir-font);
+  background: var(--ir-bg);
+  color: var(--ir-ink);
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: var(--ir-font); cursor: pointer; border: none; outline: none; }
+input, select, textarea { font-family: var(--ir-font); outline: none; }
+a { text-decoration: none; color: inherit; }
+
+/* ─── Typography ─────────────────────────────────────────────────── */
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; font-weight: 700; }
+h1 { font-size: 28px; line-height: 1.15; }
+h2 { font-size: 20px; line-height: 1.2; }
+h3 { font-size: 15px; line-height: 1.3; font-weight: 600; }
+p  { margin: 0; line-height: 1.45; }
+.muted { color: var(--ir-ink-2); }
+.micro { font-size: 11px; color: var(--ir-ink-3); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+.mono  { font-family: var(--ir-mono); }
+.tnum  { font-variant-numeric: tabular-nums; }
+
+/* ─── Surfaces ───────────────────────────────────────────────────── */
+.ir-card { background: var(--ir-surface); border-radius: var(--ir-r-lg); border: 1px solid var(--ir-line); box-shadow: var(--ir-shadow); }
+.ir-card.flat { box-shadow: none; }
+.ir-card.elev { box-shadow: var(--ir-shadow-lg); }
+.ir-divider   { height: 1px; background: var(--ir-line); margin: 0; }
+
+/* ─── Pill ───────────────────────────────────────────────────────── */
+.ir-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--ir-surface-2); border: 1px solid var(--ir-line); font-size: 12px; font-weight: 600; color: var(--ir-ink-2); white-space: nowrap; }
+.ir-pill.dot::before { content:''; width:6px; height:6px; border-radius:999px; background:currentColor; flex-shrink:0; }
+.ir-pill.primary { background: var(--ir-primary-soft); border-color: transparent; color: var(--ir-primary); }
+.ir-pill.mint    { background: color-mix(in oklch, var(--ir-mint) 16%, transparent); color: var(--ir-mint); border-color: transparent; }
+.ir-pill.amber   { background: color-mix(in oklch, var(--ir-amber) 18%, transparent); color: var(--ir-amber); border-color: transparent; }
+.ir-pill.rose    { background: color-mix(in oklch, var(--ir-rose) 16%, transparent); color: var(--ir-rose); border-color: transparent; }
+
+/* ─── Buttons ────────────────────────────────────────────────────── */
+.ir-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; font: 600 14px/1 var(--ir-font); cursor: pointer; border: 1px solid transparent; background: var(--ir-surface); color: var(--ir-ink); transition: transform .12s, background .15s, box-shadow .15s, color .15s; white-space: nowrap; }
+.ir-btn:hover  { transform: translateY(-1px); }
+.ir-btn:active { transform: translateY(0); }
+.ir-btn.ghost   { background: transparent; color: var(--ir-ink-2); }
+.ir-btn.ghost:hover { background: var(--ir-surface-2); color: var(--ir-ink); }
+.ir-btn.outline { border-color: var(--ir-line); }
+.ir-btn.primary { background: var(--ir-ink); color: white; }
+[data-theme="dark"] .ir-btn.primary { background: var(--ir-primary); color: #06101F; }
+.ir-btn.primary:hover { background: var(--ir-primary); color: white; }
+[data-theme="dark"] .ir-btn.primary:hover { color: #06101F; }
+.ir-btn.danger  { background: color-mix(in oklch, var(--ir-rose) 14%, transparent); color: var(--ir-rose); border-color: transparent; }
+.ir-btn.sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+.ir-btn.xs { padding: 5px 9px;  font-size: 12px; border-radius: 8px; }
+
+/* ─── Icon button ────────────────────────────────────────────────── */
+.ir-ibtn { width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ir-line); background: var(--ir-surface); color: var(--ir-ink-2); cursor: pointer; transition: all .15s; flex-shrink: 0; }
+.ir-ibtn:hover { color: var(--ir-ink); background: var(--ir-surface-2); }
+.ir-ibtn.sm { width: 26px; height: 26px; border-radius: 8px; }
+
+/* ─── Inputs ─────────────────────────────────────────────────────── */
+.ir-input { background: var(--ir-surface); border: 1px solid var(--ir-line); border-radius: 10px; padding: 10px 12px; font: 500 14px/1.2 var(--ir-font); color: var(--ir-ink); width: 100%; outline: none; transition: border .15s, box-shadow .15s; }
+.ir-input:focus { border-color: var(--ir-primary); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ir-primary) 18%, transparent); }
+.ir-input::placeholder { color: var(--ir-ink-3); }
+.ir-label { display: block; font: 600 11px/1 var(--ir-font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ir-ink-3); margin-bottom: 6px; }
+.ir-select { background: var(--ir-surface); border: 1px solid var(--ir-line); border-radius: 10px; padding: 10px 12px; font: 500 14px/1.2 var(--ir-font); color: var(--ir-ink); width: 100%; outline: none; appearance: none; }
+.ir-select:focus { border-color: var(--ir-primary); }
+
+/* ─── Nav rail ───────────────────────────────────────────────────── */
+.ir-rail-item { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 10px; color: var(--ir-ink-2); font-weight: 500; font-size: 13.5px; cursor: pointer; transition: all .15s; user-select: none; }
+.ir-rail-item:hover  { background: var(--ir-surface-2); color: var(--ir-ink); }
+.ir-rail-item.active { background: var(--ir-ink); color: white; }
+[data-theme="dark"] .ir-rail-item.active { background: var(--ir-primary-soft); color: var(--ir-primary-2); }
+
+/* ─── Logo ───────────────────────────────────────────────────────── */
+.ir-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: var(--ir-ink); }
+.ir-logo .glyph { width: 26px; height: 26px; border-radius: 8px; background: var(--ir-ink); color: white; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+[data-theme="dark"] .ir-logo .glyph { background: var(--ir-primary); color: #06101F; }
+
+/* ─── Switch ─────────────────────────────────────────────────────── */
+.ir-switch { width: 36px; height: 22px; border-radius: 999px; background: var(--ir-line); position: relative; cursor: pointer; transition: background .2s; flex-shrink: 0; }
+.ir-switch .knob { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 999px; background: var(--ir-surface); box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
+.ir-switch.on { background: var(--ir-primary); }
+.ir-switch.on .knob { transform: translateX(14px); background: white; }
+
+/* ─── Calendar slot ──────────────────────────────────────────────── */
+.ir-slot { border-radius: 8px; padding: 6px 8px; font-size: 11.5px; line-height: 1.2; font-weight: 600; border: 1px solid transparent; }
+.ir-slot.empty { border-style: dashed; border-color: var(--ir-line); color: var(--ir-ink-3); font-weight: 500; background: transparent; }
+.ir-slot.book  { background: var(--ir-primary-soft); color: var(--ir-primary); }
+.ir-slot.exam  { background: color-mix(in oklch, var(--ir-mint) 18%, transparent); color: var(--ir-mint); }
+.ir-slot.busy  { background: var(--ir-ink); color: white; }
+[data-theme="dark"] .ir-slot.busy { background: var(--ir-surface-2); color: var(--ir-ink); }
+
+/* ─── Animations ─────────────────────────────────────────────────── */
+@keyframes ir-fade-in { from { opacity:0; transform: translateY(5px); } to { opacity:1; transform: none; } }
+.ir-anim { animation: ir-fade-in .35s ease both; }
+@keyframes ir-pulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+.ir-pulse { animation: ir-pulse 1.6s ease-in-out infinite; }
+
+/* ─── Halo decorative ────────────────────────────────────────────── */
+.ir-halo { position: absolute; pointer-events: none; border-radius: 999px; filter: blur(40px); opacity: .5; }
+.ir-halo.b1 { background: oklch(0.72 0.18 250 / .8); }
+.ir-halo.b2 { background: oklch(0.78 0.14 200 / .7); }
+
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ir-line); border-radius: 999px; }
+
+/* ─── Modal ──────────────────────────────────────────────────────── */
+.ir-overlay { position: fixed; inset: 0; background: rgba(10,20,38,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 24px; animation: ir-fade-in .2s ease; }
+.ir-modal { background: var(--ir-surface); border-radius: var(--ir-r-xl); border: 1px solid var(--ir-line); box-shadow: var(--ir-shadow-lg); width: 100%; max-width: 520px; padding: 28px; position: relative; max-height: 90vh; overflow-y: auto; }
